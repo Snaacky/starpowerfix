@@ -10,7 +10,7 @@ using UnityEngine.InputSystem.Controls;
 
 namespace StageTourStarPowerFix
 {
-    [BepInPlugin(Id, "starpowerfix", "1.0.0")]
+    [BepInPlugin(Id, "starpowerfix", "1.0.1")]
     public sealed class Plugin : BasePlugin
     {
         public const string Id = "local.stagetour.starpowerfix";
