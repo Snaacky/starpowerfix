@@ -1,0 +1,38 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Set up .NET 6
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '6.0.x'
+
+      - name: Compile plugin
+        shell: pwsh
+        run: ./build.ps1
+
+      - name: Upload plugin
+        uses: actions/upload-artifact@v7
+        with:
+          name: StarPowerFix
+          path: bin/StarPowerFix.dll
+          if-no-files-found: error
+          retention-days: 14
